@@ -83,6 +83,11 @@ def reading_minutes(body: str) -> int:
     return max(1, round(chars / WORD_PER_MIN))
 
 
+def slugify(name: str) -> str:
+    """中文转拼音 slug 的兜底提示（不引入依赖，仅示意）"""
+    return re.sub(r"[^\w\-.]+", "-", name).strip("-")
+
+
 def main():
     if not POSTS_DIR.exists():
         print(f"[!] 目录不存在: {POSTS_DIR}")
@@ -92,6 +97,9 @@ def main():
     for f in sorted(POSTS_DIR.glob("*.md")):
         if f.name == "README.md" and f.stat().st_size < 100:
             continue
+        if re.search(r"[\u4e00-\u9fff]", f.stem):
+            print(f"[!] 建议改用英文文件名（GitHub Pages 对中文文件名兼容性差）: {f.name}")
+            print(f"    例: '{f.stem}' -> '{slugify(f.stem)}'，中文标题写进 frontmatter 的 title 即可")
         text = f.read_text(encoding="utf-8")
         meta, body = parse_frontmatter(text)
 

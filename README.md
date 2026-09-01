@@ -5,7 +5,7 @@
 
 ## ✍️ 如何写文章
 
-1. 在 `posts/` 目录新建 `.md` 文件
+1. 在 `posts/` 目录新建 `.md` 文件（**文件名建议用英文 slug**，如 `my-first-post.md`，中文标题写在 frontmatter 的 `title` 里 —— GitHub Pages 对中文文件名兼容性差）
 2. 推荐在文件开头写 frontmatter（可选，不写也能用）：
 
 ```markdown
