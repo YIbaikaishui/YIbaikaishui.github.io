@@ -1,12 +1,12 @@
 {
-  "categories": ["安全与侦察", "代理与运行", "创意演示", "CLI 脚手架", "浏览器与笔记"],
+  "categories": ["Skill", "安全与侦察", "代理与运行", "创意演示", "CLI 脚手架", "浏览器与笔记"],
   "projects": [
     {
       "id": "basic-info-collector",
       "name": "basic-info-collector",
       "mark": "BC",
       "logo": "assets/logos/basic-info-collector.svg",
-      "category": "安全与侦察",
+      "category": "Skill",
       "stack": "Python",
       "version": "v1.4.0",
       "license": "MIT",
