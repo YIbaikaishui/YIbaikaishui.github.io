@@ -102,6 +102,14 @@ function safeUrl(value) {
   return /^https?:\/\//i.test(url) ? url : "";
 }
 
+function safeAssetPath(value) {
+  // 站内静态资源：只接受 assets/ 下的相对路径，拒绝协议、绝对路径与 ..
+  const path = typeof value === "string" ? value.trim() : "";
+  if (!/^assets\/[A-Za-z0-9._/-]+$/.test(path)) return "";
+  if (path.includes("..") || path.includes("//")) return "";
+  return path;
+}
+
 function encodePath(name) {
   return String(name).split("/").map(encodeURIComponent).join("/");
 }
@@ -265,13 +273,35 @@ async function router() {
 }
 
 /* ---------- 首页：项目卡片 ---------- */
+// 卡片左上角：优先渲染 SVG Logo，缺省或加载失败时回退为双字母方块
+function projectLogo(p) {
+  const mark = String(p.mark || p.name.slice(0, 2)).toUpperCase();
+  const logo = safeAssetPath(p.logo);
+  if (!logo) return `<div class="logo-wrap" aria-hidden="true">${escapeHtml(mark)}</div>`;
+  return `<div class="logo-wrap has-logo" aria-hidden="true" data-mark="${escapeHtml(mark)}"><img class="logo-img" src="${escapeHtml(logo)}" alt="" width="48" height="48" decoding="async"><span class="logo-fallback">${escapeHtml(mark)}</span></div>`;
+}
+
+function aboutProjectLogo(p) {
+  const mark = String(p.mark || p.name.slice(0, 2)).toUpperCase();
+  const logo = safeAssetPath(p.logo);
+  if (!logo) return `<span class="about-project-mark" aria-hidden="true">${escapeHtml(mark)}</span>`;
+  return `<span class="about-project-mark about-project-mark--logo" aria-hidden="true" data-mark="${escapeHtml(mark)}"><img class="logo-img" src="${escapeHtml(logo)}" alt="" width="34" height="34" decoding="async"><span class="logo-fallback">${escapeHtml(mark)}</span></span>`;
+}
+
+// img 的 error 事件不冒泡，用捕获阶段统一兜底：加载失败就显示字母块
+function handleLogoError(e) {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.classList.contains("logo-img")) return;
+  const wrap = img.closest(".has-logo, .about-project-mark--logo");
+  if (wrap) wrap.classList.add("is-broken");
+}
+
 function projectCard(p, index) {
   const tone = toneOf(p.category);
   const repo = safeUrl(p.repo);
   const demo = safeUrl(p.demo);
   const install = typeof p.install === "string" ? p.install.trim() : "";
   const notice = typeof p.notice === "string" ? p.notice.trim() : "";
-  const mark = String(p.mark || p.name.slice(0, 2)).toUpperCase();
   const highlights = (Array.isArray(p.highlights) ? p.highlights : []).slice(0, 3);
 
   const metaParts = [p.stack, p.version, p.license].filter(Boolean).map(escapeHtml);
@@ -325,7 +355,7 @@ function projectCard(p, index) {
     <article class="project-card tone-${tone}" data-id="${escapeHtml(p.id)}" data-category="${escapeHtml(p.category)}" data-search="${escapeHtml(searchText)}" style="--delay:${Math.min(index, 5) * 45}ms">
       ${hit}
       <div class="card-top">
-        <div class="logo-wrap" aria-hidden="true">${escapeHtml(mark)}</div>
+        ${projectLogo(p)}
         <div class="card-meta">
           <h3 class="card-name">${escapeHtml(p.name)}</h3>
           <p class="card-sub"><span class="cat-tag">${escapeHtml(p.category)}</span><span class="meta-sep" aria-hidden="true">·</span><span class="card-stack">${metaHtml}</span></p>
@@ -714,7 +744,7 @@ async function renderAbout(app) {
         .map(
           (p) => `
         <a class="about-project tone-${toneOf(p.category)}" href="${escapeHtml(safeUrl(p.repo))}" target="_blank" rel="noopener noreferrer">
-          <span class="about-project-mark" aria-hidden="true">${escapeHtml(String(p.mark || p.name.slice(0, 2)).toUpperCase())}</span>
+          ${aboutProjectLogo(p)}
           <span class="about-project-body">
             <strong>${escapeHtml(p.name)}</strong>
             <small>${escapeHtml(p.category)} · ${escapeHtml([p.stack, p.version].filter(Boolean).join(" · "))}</small>
@@ -767,6 +797,7 @@ async function renderAbout(app) {
 document.addEventListener("DOMContentLoaded", async () => {
   initTheme();
   configureMarked();
+  document.addEventListener("error", handleLogoError, true);
 
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

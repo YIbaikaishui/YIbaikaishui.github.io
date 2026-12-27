@@ -24,6 +24,7 @@
       "id": "basic-info-collector",
       "name": "basic-info-collector",
       "mark": "BC",
+      "logo": "assets/logos/basic-info-collector.svg",
       "category": "安全与侦察",
       "stack": "Python",
       "version": "v1.4.0",
@@ -44,7 +45,8 @@
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
 | `id` / `name` | ✅ | 唯一标识与展示名称 |
-| `mark` | 可选 | 卡片左上角字母块，缺省取名称前两个字母 |
+| `mark` | 可选 | 卡片左上角字母块（无 `logo` 或 Logo 加载失败时的回退），缺省取名称前两个字母 |
+| `logo` | 可选 | 卡片左上角 SVG Logo 路径，如 `assets/logos/<id>.svg`（`viewBox="0 0 64 64"`，自带圆角方形底，建议 48px 容器展示） |
 | `category` | ✅ | 分类名，需出现在顶层 `categories` 中（未声明时按出现顺序自动补齐） |
 | `stack` | 可选 | 语言 / 技术栈，如 `Go + React` |
 | `version` / `license` | 可选 | 版本号与开源协议，没有就写 `null`（不显示） |

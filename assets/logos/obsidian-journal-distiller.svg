@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A14E8C"/>
+      <stop offset="1" stop-color="#5E2A54"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" stroke="#FFF8E9" stroke-opacity=".18" stroke-width="1.5"/>
+  <path d="M43 16 H13.5 L25 32 V46.5 L31.5 50.5 V32 Z" fill="#FFF8E9" fill-opacity=".14" stroke="#FFF8E9" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="24.6" cy="23.6" r="1.9" fill="#FFF8E9" fill-opacity=".9"/>
+  <circle cx="31.2" cy="26.6" r="1.4" fill="#FFF8E9" fill-opacity=".7"/>
+  <path d="M49 16.5 Q49.55 20.95 54 21.5 Q49.55 22.05 49 26.5 Q48.45 22.05 44 21.5 Q48.45 20.95 49 16.5 Z" fill="#FFF8E9"/>
+  <path d="M46.8 31.9 Q47.16 35.14 50.4 35.5 Q47.16 35.86 46.8 39.1 Q46.44 35.86 43.2 35.5 Q46.44 35.14 46.8 31.9 Z" fill="#FFF8E9"/>
+  <path d="M40.5 41 C40.5 41 44.7 45.8 44.7 48.3 A4.2 4.2 0 1 1 36.3 48.3 C36.3 45.8 40.5 41 40.5 41 Z" fill="#FFF8E9"/>
+</svg>
