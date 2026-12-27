@@ -1,5 +1,5 @@
 {
-  "categories": ["Skill", "安全与侦察", "代理与运行", "创意演示", "CLI 脚手架", "浏览器与笔记"],
+  "categories": ["Skill", "安全与侦察", "代理与运行", "创意演示", "CLI 脚手架", "浏览器与笔记", "AI 生成编排"],
   "projects": [
     {
       "id": "basic-info-collector",
@@ -161,6 +161,44 @@
       "bestFor": "每天写日记的 Obsidian 用户",
       "highlights": ["主题分组 + 双链回源", "OpenAI 兼容接口", "本地 claude CLI"],
       "repo": "https://github.com/YIbaikaishui/obsidian-journal-distiller",
+      "demo": null,
+      "install": null,
+      "notice": null
+    },
+    {
+      "id": "omniweave",
+      "name": "omniweave",
+      "mark": "OM",
+      "logo": "assets/logos/omniweave.svg",
+      "category": "AI 生成编排",
+      "stack": "TypeScript",
+      "version": "v0.1.0",
+      "license": "MIT",
+      "tagline": "零运行时依赖的多模态生成编排 SDK，供应商挂了自动降级下一家",
+      "summary": "把图片、视频与 TTS 统一成可轮询的异步任务：runTask 管提交、退避轮询、取消与超时；声明式降级链配预算与重试护栏，ProviderRegistry 支持插件化扩展，内置 SSRF 防护、上游响应取证与可选 omniweave/nest 适配。",
+      "why": "媒体生成 API 慢、异步、按量计费，失败方式各不相同；omniweave 用零依赖的一层 TypeScript 统一降级、轮询、预算护栏与用量归因。",
+      "bestFor": "要接入多家图片 / 视频 / TTS 供应商的 TypeScript 后端与 AI 应用",
+      "highlights": ["零运行时依赖", "降级链 + 预算护栏", "398 单测 · 96.88% 覆盖率"],
+      "repo": "https://github.com/YIbaikaishui/omniweave",
+      "demo": null,
+      "install": null,
+      "notice": null
+    },
+    {
+      "id": "shotgraph",
+      "name": "shotgraph",
+      "mark": "SH",
+      "logo": "assets/logos/shotgraph.svg",
+      "category": "AI 生成编排",
+      "stack": "TypeScript / LangGraph",
+      "version": "v0.1.0",
+      "license": "MIT",
+      "tagline": "把故事变成可执行的分镜节点图，代码级 QA 硬门禁把住成片质量",
+      "summary": "框架无关、BYO-Model 的 AI 视频生产编排 Harness：plan / create / reference-fixed 三条 LangGraph 状态机，失败自动 cleanupDraft；角色三视图 + @图片N 防串脸，5 规则 QA 硬门禁驱动有界返工，自带零 Key 离线 Demo 与分镜预览，可配 omniweave 执行生成节点。",
+      "why": "AI 视频最怕分镜跑偏、角色串脸和返工失控；shotgraph 把流程写成显式状态机，把质量要求写成确定性 QA 代码。",
+      "bestFor": "想把 AI 短剧 / 短视频生产做成可控流水线的开发者与团队",
+      "highlights": ["3 条 LangGraph 状态机", "5 规则 QA 硬门禁", "223 单测 · 零 Key 离线 Demo"],
+      "repo": "https://github.com/YIbaikaishui/shotgraph",
       "demo": null,
       "install": null,
       "notice": null

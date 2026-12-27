@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C23A56"/>
+      <stop offset="1" stop-color="#6E1B33"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" stroke="#FFF8E9" stroke-opacity=".18" stroke-width="1.5"/>
+  <!-- 分镜画框 + 播放键：一「镜」成片 -->
+  <rect x="14" y="13.5" width="36" height="28" rx="7.5" fill="#FFF8E9" fill-opacity=".12" stroke="#FFF8E9" stroke-width="3.2"/>
+  <path d="M28.2 21.2 V33.8 L39.2 27.5 Z" fill="#FFF8E9" stroke="#FFF8E9" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- 底部三格分镜节点 -->
+  <g fill="#FFF8E9">
+    <circle cx="16" cy="47.4" r="2" fill-opacity=".55"/>
+    <circle cx="22.4" cy="47.4" r="2" fill-opacity=".75"/>
+    <circle cx="28.8" cy="47.4" r="2"/>
+  </g>
+  <!-- 右下角 QA 硬门禁：勾选徽章压住画框一角 -->
+  <circle cx="45.4" cy="45.4" r="10.6" fill="url(#bg)"/>
+  <circle cx="45.4" cy="45.4" r="8.4" fill="#FFF8E9"/>
+  <path d="M41.6 45.5 L44.3 48.2 L49.3 42.6" stroke="url(#bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

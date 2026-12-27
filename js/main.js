@@ -482,7 +482,7 @@ async function renderHome(app) {
     <section class="hero fade-in" aria-labelledby="heroTitle">
       <p class="hero-kicker">YIBAIKAISHUI · 作品与工具导航</p>
       <h1 id="heroTitle">把复杂工程、安全评估与项目脚手架，<br class="hero-br">做成<span class="hero-em">开箱即用</span>的工具。</h1>
-      <p class="hero-lead">这里收录我开源的工具：从资产侦察、代理池控制面，到 AI 友好的 CLI 脚手架与浏览器扩展，一页看清每个工具适合什么。</p>
+      <p class="hero-lead">这里收录我开源的工具：从多模态 AI 生成编排、资产侦察与代理池控制面，到 AI 友好的 CLI 脚手架与浏览器扩展，一页看清每个工具适合什么。</p>
       <div class="hero-stats" aria-label="站点数据">
         <div class="stat"><strong class="stat-num" id="statProjects">${projectCount}</strong><span class="stat-label">开源项目</span></div>
         <span class="stat-divider" aria-hidden="true"></span>
@@ -774,7 +774,7 @@ async function renderAbout(app) {
       </header>
 
       <div class="about-card">
-        <p>专注于 <strong>Agent 系统工具</strong>、<strong>网络安全引擎</strong> 与 <strong>全栈开发脚手架</strong>。</p>
+        <p>专注于 <strong>AI 生成编排</strong>、<strong>Agent 系统工具</strong>、<strong>网络安全引擎</strong> 与 <strong>全栈开发脚手架</strong>。</p>
         <blockquote class="about-quote">好的工具应该有清晰的输入输出契约——人可以直接上手，AI Agent 也能拿到结构化结果直接决策下一步。</blockquote>
 
         <h2>技术栈</h2>
@@ -782,7 +782,7 @@ async function renderAbout(app) {
           <div class="stack-item"><span class="stack-lang">Go</span><p>安全引擎与代理池控制面：exposur、PoolX</p></div>
           <div class="stack-item"><span class="stack-lang">Python</span><p>公开信息尽调采集与 Agent Skill：basic-info-collector</p></div>
           <div class="stack-item"><span class="stack-lang">Rust</span><p>单文件高性能 CLI：fastgen-cli</p></div>
-          <div class="stack-item"><span class="stack-lang">TypeScript</span><p>Spring Boot 脚手架、Chrome MV3 扩展与 Obsidian 插件</p></div>
+          <div class="stack-item"><span class="stack-lang">TypeScript</span><p>多模态生成编排 SDK、AI 视频编排 Harness、Spring Boot 脚手架、Chrome MV3 扩展与 Obsidian 插件</p></div>
         </div>
 
         <h2>代表开源项目 <span class="h2-count">${projects.length} 个</span></h2>
