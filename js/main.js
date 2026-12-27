@@ -302,6 +302,7 @@ function projectCard(p, index) {
   const demo = safeUrl(p.demo);
   const install = typeof p.install === "string" ? p.install.trim() : "";
   const notice = typeof p.notice === "string" ? p.notice.trim() : "";
+  const why = typeof p.why === "string" ? p.why.trim() : "";
   const highlights = (Array.isArray(p.highlights) ? p.highlights : []).slice(0, 3);
 
   const metaParts = [p.stack, p.version, p.license].filter(Boolean).map(escapeHtml);
@@ -315,6 +316,7 @@ function projectCard(p, index) {
     p.license,
     p.tagline,
     p.summary,
+    p.why,
     p.bestFor,
     install,
     ...(Array.isArray(p.highlights) ? p.highlights : []),
@@ -343,6 +345,10 @@ function projectCard(p, index) {
     ? `<p class="card-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4"/><path d="M12 17.2v.1"/></svg><span>${escapeHtml(notice)}</span></p>`
     : "";
 
+  const whyRow = why
+    ? `<p class="card-why"><span class="why-label">为什么需要</span><span>${escapeHtml(why)}</span></p>`
+    : "";
+
   const hit = repo
     ? `<a class="card-hit" href="${escapeHtml(repo)}" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 打开 ${escapeHtml(p.name)}"></a>`
     : "";
@@ -363,6 +369,7 @@ function projectCard(p, index) {
       </div>
       <p class="tagline">${escapeHtml(p.tagline || "")}</p>
       <p class="summary">${escapeHtml(p.summary || "")}</p>
+      ${whyRow}
       ${noticeRow}
       <div class="fit-line"><span class="fit-label">适合</span><strong>${escapeHtml(p.bestFor || "")}</strong></div>
       <div class="chips" aria-label="亮点">${highlights.map((h) => `<span>${escapeHtml(h)}</span>`).join("")}</div>
